@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | Muebles & Diseño</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">Z.</a>
+            <div class="nav-right">
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+                        <li><a href="servicios.html" class="nav-link">Servicios</a></li>
+                        <li><a href="catalogo.html" class="nav-link active">Catálogo</a></li>
+                        <li><a href="contacto.html" class="btn btn-primary">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon" id="cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Catalog Header -->
+    <section class="page-header" style="background-image: url('assets/hero_bg.png');">
+        <div class="hero-overlay"></div>
+        <div class="container page-header-content">
+            <h1>Nuestro Catálogo</h1>
+            <p>Soluciones inteligentes para cada rincón de tu hogar</p>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="living">Living</button>
+                <button class="filter-btn" data-filter="oficina">Oficina</button>
+                <button class="filter-btn" data-filter="cocina">Cocina</button>
+                <button class="filter-btn" data-filter="dormitorio">Dormitorio</button>
+            </div>
+
+            <div class="products-grid" id="products-container">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected here -->
+            <div class="empty-cart-msg">Tu carrito está vacío</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Estimado:</span>
+                <span id="cart-total-price">$0</span>
+            </div>
+            <button class="btn btn-gold btn-block" id="checkout-btn">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+            </button>
+            <p class="cart-note">*El precio final puede variar según medidas y materiales exactos.</p>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section bg-dark text-light">
+        <div class="container text-center">
+            <h2 class="section-title text-light">¿Buscas algo 100% Personalizado?</h2>
+            <p class="section-desc-lg">Si no encuentras lo que buscas en el catálogo, lo diseñamos para ti.</p>
+            <a href="https://wa.me/5491112345678" target="_blank" class="btn btn-outline-light">Consultar por
+                WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Zarpado Mueble</h3>
+                    <p>Melamina de alta calidad.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

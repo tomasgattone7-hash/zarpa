@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madera & Alma | Muebles a Medida de Lujo</title>
+    <meta name="description"
+        content="Diseño y fabricación de muebles a medida con maderas nobles y acabados premium. Artesanía y lujo para su hogar.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">Z.</a>
+            <div class="nav-right">
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
+                        <li><a href="nosotros.html" class="nav-link">Nosotros</a></li>
+                        <li><a href="servicios.html" class="nav-link">Servicios</a></li>
+                        <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                        <li><a href="contacto.html" class="btn btn-primary">Contacto</a></li>
+                    </ul>
+                </nav>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <h1 class="hero-title">Zarpado Mueble</h1>
+            <p class="hero-subtitle">Diseñamos piezas pensadas específicamente para cada cliente, espacio y necesidad.
+                Funcionalidad, estética y durabilidad.</p>
+            <div class="hero-buttons">
+                <a href="catalogo.html" class="btn btn-gold">Ver Catálogo</a>
+                <a href="servicios.html" class="btn btn-outline-light">Cómo Trabajamos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro / Teaser -->
+    <section class="section text-center">
+        <div class="container">
+            <h2 class="section-title">Soluciones a Medida</h2>
+            <p class="section-desc-lg" style="color: var(--color-text);">No hacemos muebles genéricos. Trabajamos con un
+                enfoque integral cuidando cada etapa del proceso.</p>
+            <div class="grid-3">
+                <div class="feature-card reveal-up" onclick="location.href='nosotros.html'" style="cursor: pointer;">
+                    <i class="fas fa-drafting-compass feature-icon"></i>
+                    <h3>Diseño Integral</h3>
+                    <p>Planificación detallada para terminaciones limpias.</p>
+                </div>
+                <div class="feature-card reveal-up" onclick="location.href='catalogo.html'" style="cursor: pointer;">
+                    <i class="fas fa-couch feature-icon"></i>
+                    <h3>Mobiliario</h3>
+                    <p>Living, Cocina, Oficina y Dormitorios.</p>
+                </div>
+                <div class="feature-card reveal-up" onclick="location.href='servicios.html'" style="cursor: pointer;">
+                    <i class="fas fa-ruler-combined feature-icon"></i>
+                    <h3>A Medida</h3>
+                    <p>Cada decisión de diseño responde a un uso real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <div class="section-header text-center reveal">
+            <span class="section-tag">Catálogo</span>
+            <h2 class="section-title">Nuestros Productos</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large reveal-up" onclick="location.href='catalogo.html'">
+                <img src="assets/hero_bg.png" alt="Living completo">
+                <div class="gallery-overlay">
+                    <h3>Ambientes Completos</h3>
+                    <p>Ver opciones</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal-up" onclick="location.href='catalogo.html'">
+                <img src="assets/melamine_desk.png" alt="Escritorios">
+                <div class="gallery-overlay">
+                    <h3>Home Office</h3>
+                    <p>Escritorios y Bibliotecas</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal-up" onclick="location.href='catalogo.html'">
+                <img src="assets/table.png" alt="Mesas">
+                <div class="gallery-overlay">
+                    <h3>Mesas</h3>
+                    <p>Comedor y Ratones</p>
+                </div>
+            </div>
+            <div class="gallery-item reveal-up" onclick="location.href='catalogo.html'">
+                <img src="assets/cabinet.png" alt="Vajilleros">
+                <div class="gallery-overlay">
+                    <h3>Vajilleros</h3>
+                    <p>Guardado Estético</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top: 3rem;">
+            <a href="catalogo.html" class="btn btn-primary">Ver Todo el Catálogo</a>
+        </div>
+    </div>
+    </section>
+
+    <!-- CTA / Contact -->
+    <section id="contacto" class="section bg-dark text-light">
+        <div class="container text-center reveal">
+            <h2 class="section-title text-light">Hagamos Realidad su Visión</h2>
+            <p class="section-desc-lg">¿Tiene un proyecto en mente? Contáctenos para una consulta personalizada de
+                diseño.</p>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Nombre" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Cuéntenos sobre su proyecto" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Madera & Alma</h3>
+                    <p>Artesanía. Diseño. Legado.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Pinterest</a>
+                    <a href="#">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Madera & Alma. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
