@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body>
+<body data-api-base="" data-mercado-query="muebles a medida">
 
     <!-- Navigation -->
     <header class="navbar">
@@ -69,6 +69,13 @@
                 <button class="filter-btn" data-filter="dormitorio">Dormitorio</button>
             </div>
 
+            <div class="catalog-search">
+                <input id="catalog-search-input" type="search" placeholder="Buscar en Mercado Libre" />
+                <button class="btn btn-dark" id="catalog-search-btn">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+
             <div class="products-grid" id="products-container">
                 <!-- Products will be injected by JS -->
             </div>
@@ -91,9 +98,9 @@
                 <span id="cart-total-price">$0</span>
             </div>
             <button class="btn btn-gold btn-block" id="checkout-btn">
-                <i class="fab fa-whatsapp"></i> Finalizar Pedido
+                <i class="fas fa-credit-card"></i> Pagar con Mercado Pago
             </button>
-            <p class="cart-note">*El precio final puede variar según medidas y materiales exactos.</p>
+            <p class="cart-note">*Serás redirigido a Mercado Pago para abonar el total del carrito.</p>
         </div>
     </div>
     <div class="cart-overlay" id="cart-overlay"></div>

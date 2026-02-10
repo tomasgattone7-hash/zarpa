@@ -2,9 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* --- Product Rendering --- */
     const productsContainer = document.getElementById('products-container');
+    let currentProducts = window.catalogProducts || [];
 
     if (productsContainer) {
-        renderProducts(products); // Initial render
+        renderProducts(currentProducts); // Initial render
+
+        document.addEventListener('catalog:updated', (event) => {
+            currentProducts = event.detail.products;
+            renderProducts(currentProducts);
+        });
 
         // Filters
         const filterBtns = document.querySelectorAll('.filter-btn');
@@ -17,9 +23,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Filtering logic
                 const category = btn.getAttribute('data-filter');
                 if (category === 'all') {
-                    renderProducts(products);
+                    renderProducts(currentProducts);
                 } else {
-                    const filtered = products.filter(p => p.category === category);
+                    const filtered = currentProducts.filter(p => p.category === category);
                     renderProducts(filtered);
                 }
             });
@@ -34,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.innerHTML = `
                 <div class="product-img-box">
                     <img src="${product.image}" alt="${product.name}">
-                    <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                    <button class="add-to-cart-btn" onclick="addToCart('${product.id}')">
                         <i class="fas fa-plus"></i> Agregar
                     </button>
                 </div>
@@ -42,10 +48,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h4>${product.name}</h4>
                     <p class="product-price">$${product.price.toLocaleString()}</p>
                     <p class="product-desc">${product.description}</p>
+                    ${product.link ? `<a class="product-link" href="${product.link}" target="_blank" rel="noopener">Ver en Mercado Libre</a>` : ''}
                 </div>
             `;
             productsContainer.appendChild(card);
         });
+
+        if (!items.length) {
+            productsContainer.innerHTML = '<p class="empty-catalog">No hay resultados para esta búsqueda.</p>';
+        }
 
         // Trigger animations for new elements
         setTimeout(() => {
@@ -59,8 +70,9 @@ let cart = JSON.parse(localStorage.getItem('myCart')) || [];
 updateCartUI();
 
 function addToCart(productId) {
-    const product = products.find(p => p.id === productId);
-    const existingItem = cart.find(item => item.id === productId);
+    const product = (window.catalogProducts || []).find(p => String(p.id) === String(productId));
+    if (!product) return;
+    const existingItem = cart.find(item => String(item.id) === String(productId));
 
     if (existingItem) {
         existingItem.quantity += 1;
@@ -74,13 +86,13 @@ function addToCart(productId) {
 }
 
 function removeFromCart(productId) {
-    cart = cart.filter(item => item.id !== productId);
+    cart = cart.filter(item => String(item.id) !== String(productId));
     saveCart();
     updateCartUI();
 }
 
 function updateQuantity(productId, change) {
-    const item = cart.find(item => item.id === productId);
+    const item = cart.find(item => String(item.id) === String(productId));
     if (item) {
         item.quantity += change;
         if (item.quantity <= 0) {
@@ -123,12 +135,12 @@ function updateCartUI() {
                         <h5>${item.name}</h5>
                         <p>$${item.price.toLocaleString()}</p>
                         <div class="quantity-controls">
-                            <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <button onclick="updateQuantity('${item.id}', -1)">-</button>
                             <span>${item.quantity}</span>
-                            <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button onclick="updateQuantity('${item.id}', 1)">+</button>
                         </div>
                     </div>
-                    <button class="remove-item" onclick="removeFromCart(${item.id})"><i class="fas fa-trash"></i></button>
+                    <button class="remove-item" onclick="removeFromCart('${item.id}')"><i class="fas fa-trash"></i></button>
                 `;
                 cartItemsContainer.appendChild(itemEl);
             });
@@ -162,23 +174,44 @@ if (cartToggle) cartToggle.addEventListener('click', openCart);
 if (closeCart) closeCart.addEventListener('click', closeCartFunc);
 if (cartOverlay) cartOverlay.addEventListener('click', closeCartFunc);
 
-/* --- Checkout (WhatsApp) --- */
+const getApiBase = () => {
+    const body = document.querySelector('body');
+    const base = body ? body.dataset.apiBase : '';
+    return base || '';
+};
+
+/* --- Checkout (Mercado Pago) --- */
 const checkoutBtn = document.getElementById('checkout-btn');
 if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', () => {
+    checkoutBtn.addEventListener('click', async () => {
         if (cart.length === 0) return alert('El carrito está vacío');
 
-        let message = "Hola! Quiero realizar el siguiente pedido:%0A%0A";
-        let total = 0;
+        const apiBase = getApiBase();
+        const items = cart.map(item => ({
+            title: item.name,
+            quantity: item.quantity,
+            unit_price: Number(item.price)
+        }));
 
-        cart.forEach(item => {
-            const subtotal = item.price * item.quantity;
-            total += subtotal;
-            message += `- ${item.quantity}x ${item.name} ($${subtotal.toLocaleString()})%0A`;
-        });
+        try {
+            const response = await fetch(`${apiBase}/api/mercadopago/preference`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items })
+            });
 
-        message += `%0A*Total Estimado: $${total.toLocaleString()}*`;
+            if (!response.ok) {
+                throw new Error('No se pudo iniciar el pago.');
+            }
 
-        window.open(`https://wa.me/5491100000000?text=${message}`, '_blank');
+            const data = await response.json();
+            if (!data.init_point) {
+                throw new Error('Respuesta inválida de Mercado Pago.');
+            }
+
+            window.location.href = data.init_point;
+        } catch (error) {
+            alert('No pudimos iniciar el pago. Intentá nuevamente.');
+        }
     });
 }
